@@ -1,34 +1,84 @@
-# K-SecRemover 🛡️ (v1.1.0)
+# K-SecRemover (v1.2.0)
 
-> **대한민국 은행 · 카드 · 증권 · 공공기관 설치형 보안 프로그램 탐지 및 안전 일괄 제거기**  
-> 제작자 블로그 (**Daily Utility Box**): https://app-craft.blogspot.com/  
-> 공식 사용 가이드 및 업데이트 안내: https://app-craft.blogspot.com/2026/12/k-secremover.html  
-> 별도 런타임 설치 없이 Windows 10/11에서 바로 실행되는 단일 `.exe` 오픈소스 유틸리티
+은행·카드·증권·공공기관 사이트 이용 후 PC에 남아 있는 설치형 보안 프로그램을 찾아 한 번에 정리하는 Windows 유틸리티입니다.  
+별도 런타임(.NET SDK 등) 설치 없이 Windows 10/11에서 단일 `.exe` 파일로 바로 실행됩니다.
+
+- **제작자 블로그 (Daily Utility Box)**: https://app-craft.blogspot.com/
+- **사용법 및 업데이트 안내**: https://app-craft.blogspot.com/2026/12/k-secremover.html
+- **다운로드**: [Releases (v1.2.0)](https://github.com/an-ethan/K-SecRemover/releases/latest)
+
+---
+
+## 스크린샷 (v1.2.0)
+
+![내 PC 탐지](ksecremover-tab1.png)
+
+| 전체 목록 (기관·분류별 조회) | 업데이트 · 로그 |
+| :---: | :---: |
+| ![전체 목록](ksecremover-tab2.png) | ![업데이트 및 로그](ksecremover-tab3.png) |
+
+---
+
+## v1.2.0 변경 사항
+
+- **UI 전면 개편**: 상단 배너·KPI 카드·홍보 카드 등을 걷어내고 메뉴바·탭·컴팩트 표·상태바 중심의 네이티브 Windows 유틸리티 구성으로 재설계했습니다.
+- **정보 밀도 개선**: 목록 행 높이(25px)와 툴바를 줄여 한 화면에 더 많은 항목이 보이도록 조정하고, 상세 패널 스크롤바는 내용이 넘칠 때만 표시합니다.
+- **키보드 단축키 및 편의 기능**: `F5`(다시 스캔), `Ctrl+F`(검색창 포커스), 항목 더블 클릭(설치 폴더 열기), 메뉴/하단 상태바의 권한 확인 및 링크 동선을 정리했습니다.
+- **실행 파일 메타데이터**: 파일 버전 정보를 `1.2.0.0`으로 맞췄습니다.
 
 ---
 
 ## 주요 기능
 
-1. **최신 보안 프로그램 DB 매칭 + 요구 은행·공공기관 표시**
-   - `Veraport`, `TouchEn nxKey`, `AhnLab Safe Transaction(ASTx)`, `nProtect Online Security`, `Delfino`, `AnySign4PC`, `MagicLine4NX`, `INISAFE CrossWeb EX`, `CrossEX`, `IPinside LWS`, `VestCert`, `MarkAny ePageSAFER` 등 **34종 이상**의 국내 금융·공공기관 설치형 보안 모듈을 탐지합니다.
-   - 각 프로그램이 **어느 은행·카드사·공공기관에서 설치를 요구했는지** 한눈에 보여줍니다.
-   - `최신 보안 프로그램 전체 목록 & 기관별 조회` 탭에서 국민은행, 신한은행, 홈택스, 정부24 등 기관별로 어떤 보안 프로그램이 쓰이는지 사전 조회도 가능합니다.
+1. **보안 프로그램 탐지 및 요구 기관 표시**
+   - `Veraport`, `TouchEn nxKey`, `AhnLab Safe Transaction(ASTx)`, `nProtect Online Security`, `Delfino`, `AnySign4PC`, `MagicLine4NX`, `INISAFE CrossWeb EX`, `CrossEX`, `IPinside LWS`, `VestCert`, `MarkAny ePageSAFER` 등 35종 이상의 금융·공공 보안 모듈을 탐지합니다.
+   - 각 항목을 선택하면 요구 은행·공공기관 목록, 설치 경로, 제거 명령, 실행 중인 프로세스/서비스를 바로 확인할 수 있습니다.
+   - **전체 목록** 탭에서 기관별·분류별로 어떤 보안 프로그램이 쓰이는지 미리 조회할 수 있습니다.
 
-2. **국내 보안 벤더 · Authenticode 디지털 서명 휴리스틱 탐지**
-   - DB에 아직 등록되지 않은 **신규·변종 보안 프로그램**도 놓치지 않도록 `RaonSecure`, `WIZVERA`, `INCA Internet`, `DreamSecurity`, `MarkAny`, `iniLINE`, `YettieSoft` 등 국내 보안 벤더의 **제조사(Publisher) + 실행 파일 Authenticode 코드 서명 + 보안 모듈 키워드**를 분석해 자동 탐지합니다.
-   - 탐지된 신규 프로그램은 버튼 한 번(`신규 DB용 JSON 복사`)으로 `data/programs.json`에 추가할 수 있습니다.
+2. **미등록 항목 로컬 탐지**
+   - DB에 없는 신규·변종 모듈도 `RaonSecure`, `WIZVERA`, `INCA Internet`, `DreamSecurity`, `MarkAny`, `iniLINE`, `YettieSoft` 등 국내 보안 벤더의 제조사 정보, Authenticode 디지털 서명, 보안 모듈 키워드를 기준으로 탐지합니다.
+   - 하단 **JSON 복사** 버튼으로 항목 정보를 복사해 제보할 수 있습니다.
 
-3. **안전 화이트리스트 (개인/기업 백신 오탐 원천 방지)**
-   - `AhnLab V3 Lite`, `V3 Internet Security`, `AhnLab EPP`, `알약`, `한컴오피스(한글)` 등 일반 백신·업무 프로그램은 화이트리스트로 보호되어 절대 삭제 대상으로 잡히지 않습니다.
+3. **백신·업무 프로그램 오탐 제외**
+   - `AhnLab V3 Lite`, `V3 Internet Security`, `AhnLab EPP`, `알약`, `한컴오피스(한글)` 등 일반 백신과 업무 프로그램은 예외 목록으로 보호해 삭제 대상으로 표시하지 않습니다.
 
-4. **공식 언인스톨러 기반 일괄 삭제 + 잔여 폴더 탐지**
-   - 레지스트리를 임의로 손상시키지 않고 각 프로그램의 공식 언인스톨러(`UninstallString`, `MsiExec /X`)를 순차 호출합니다.
-   - 제어판에서 삭제된 뒤에도 `Program Files (x86)`에 남아 날짜별 로그가 쌓이는 잔여 폴더(`YettieSoft\Goji`, `MarkAny\ePageSafer`, `INCAInternet` 등)도 별도로 탐지해 보여줍니다.
-   - **공동인증서 파일(`NPKI` 폴더)은 절대 삭제하지 않습니다.**
+4. **공식 언인스톨러 기반 삭제 및 잔여 폴더 탐지**
+   - 레지스트리를 임의로 수정하지 않고 각 프로그램의 공식 언인스톨러(`UninstallString`, `MsiExec /X`)를 순서대로 실행합니다.
+   - 제어판에서 지운 뒤 `Program Files (x86)` 등에 남은 잔여 폴더도 별도로 구분해 표시합니다. (안전을 위해 기본 체크 해제)
+   - **공동인증서 폴더(`NPKI`)는 삭제하지 않습니다.**
 
-5. **실행 시 최신 리스트 자동 동기화 & 휴리스틱 탐지**
-   - **실행 시 자동 동기화**: 앱을 실행할 때마다 공개 한국 보안프로그램 오픈소스(`gura-remover`, `MacSAFER`)에서 최신 시그니처를 자동으로 동기화하고 상단 배너로 결과를 안내합니다.
-   - **로컬 휴리스틱 탐지**: 리스트에 없는 신규·변종 보안 프로그램도 국내 보안 벤더 및 Authenticode 디지털 서명 분석을 통해 PC에서 자동으로 발견합니다.
+5. **실행 시 공개 목록 자동 동기화**
+   - 실행할 때마다 공개 한국 보안프로그램 오픈소스(`gura-remover`, `MacSAFER`)에서 최신 시그니처를 확인해 로컬 캐시에 반영합니다.
+
+---
+
+## 사용 방법
+
+1. [Releases](https://github.com/an-ethan/K-SecRemover/releases/latest)에서 `K-SecRemover.zip`을 받아 압축을 풉니다.
+2. `KSecRemover.exe`(약 398KB)를 실행하면 자동으로 PC를 스캔합니다.
+   - 코드 서명이 없는 개인 오픈소스 프로그램이므로 Windows SmartScreen 경고가 뜨면 `추가 정보 → 실행`을 누르거나 아래 방법으로 직접 빌드해 실행할 수 있습니다.
+3. 삭제할 항목을 확인한 뒤 **선택 삭제** 버튼을 누릅니다. (관리자 권한이 필요하면 자동으로 재실행 여부를 묻습니다.)
+4. 공식 제거 창이 순서대로 실행되며, 완료 후 자동으로 다시 스캔합니다.
+
+### 직접 빌드 (SDK 설치 불필요)
+
+Windows 10/11 기본 내장 `.NET Framework 4.x` 컴파일러(`csc.exe`)만 사용합니다.
+
+```cmd
+build.bat
+```
+
+빌드가 끝나면 `dist\KSecRemover.exe`가 생성됩니다. *(배포 저장소에는 `README.md`, 실행 스크린샷 3장, 릴리즈용 `K-SecRemover.zip`만 올라가 있습니다.)*
+
+### CLI 옵션
+
+```powershell
+# 스캔 결과를 JSON 파일로 저장
+.\dist\KSecRemover.exe --scan-out scan_result.json
+
+# 콘솔에 텍스트로 출력
+.\dist\KSecRemover.exe --scan
+```
 
 ---
 
@@ -36,59 +86,34 @@
 
 ```text
 K-SecRemover/
-├── data/
-│   └── programs.json                 # 최신 보안 프로그램 DB + 요구 기관 + 화이트리스트
-├── src/
-│   ├── Models.cs                     # DB/탐지 결과/설정 모델
-│   ├── DatabaseManager.cs            # 내장 DB + GitHub Raw 원격 동기화 + JSON 스니펫 생성
-│   ├── ScannerEngine.cs              # 레지스트리 + Authenticode 디지털 서명 + 잔여 폴더 스캐너
-│   ├── UninstallerEngine.cs          # 공식 언인스톨러 순차 실행 + 프로세스/서비스 사전 종료
-│   ├── MainForm.cs                   # 모던 WinForms UI (3개 탭)
-│   ├── Program.cs                    # GUI 진입점 및 CLI(--scan-out) 지원
-│   └── app.manifest                  # High-DPI 및 Windows 10/11 비주얼 스타일 매니페스트
-├── scripts/
-│   └── update_db.ps1                 # 오픈소스·기관 사이트 자동 수집 및 DB 무결성 검증 스크립트
-├── .github/workflows/
-│   └── update-db.yml                 # 매주 자동 실행되는 GitHub Actions 워크플로우
+├── assets/
+│   ├── app-icon.png                  # 앱 아이콘 이미지
+│   └── app.ico                       # 실행 파일 아이콘
 ├── blog/
-│   └── blog-post-draft.md            # 블로그 게시용 포스팅 초안 (Markdown)
-├── build.bat                         # Windows 기본 내장 csc.exe 원클릭 단일 EXE 빌드 스크립트
-└── dist/
-    └── KSecRemover.exe               # 빌드된 단일 실행 파일 (약 120KB)
+│   ├── blog-post-draft.md            # 블로그 글 초안
+│   └── screenshots/                  # v1.2.0 실행 스크린샷 (tab1~3)
+├── data/
+│   └── programs.json                 # 보안 프로그램 DB · 요구 기관 · 예외 목록
+├── dist/
+│   ├── KSecRemover.exe               # 빌드된 단일 실행 파일 (약 398KB)
+│   └── K-SecRemover.zip              # 배포용 압축 파일 (exe + README)
+├── scripts/
+│   └── update_db.ps1                 # DB 갱신 및 무결성 점검 스크립트
+├── src/
+│   ├── Models.cs                     # 데이터 모델
+│   ├── DatabaseManager.cs            # 내장 DB · 공개 피드 동기화 · JSON 복사
+│   ├── ScannerEngine.cs              # 레지스트리 · 디지털 서명 · 잔여 폴더 스캐너
+│   ├── UninstallerEngine.cs          # 공식 언인스톨러 실행 및 프로세스 종료
+│   ├── MainForm.cs                   # WinForms 네이티브 UI (3개 탭)
+│   ├── Program.cs                    # 진입점 · 어셈블리 정보 · CLI 옵션
+│   └── app.manifest                  # High-DPI 및 비주얼 스타일 매니페스트
+├── build.bat                         # csc.exe 원클릭 빌드 스크립트
+└── README.md
 ```
 
 ---
 
-## 직접 빌드하는 방법 (SDK 설치 불필요)
+## 주의 사항
 
-Windows 10/11에 기본 내장된 `.NET Framework 4.x` 컴파일러(`csc.exe`)만 사용하므로 Visual Studio나 .NET SDK 설치 없이 바로 빌드할 수 있습니다.
-
-```cmd
-build.bat
-```
-
-빌드가 완료되면 `dist\KSecRemover.exe` 단일 실행 파일이 생성됩니다.
-
-### CLI 모드로 내 PC 빠른 점검 (선택)
-
-```powershell
-.\dist\KSecRemover.exe --scan-out scan_result.json
-```
-
----
-
-## 블로그 운영자용 원격 자동 업데이트 설정
-
-1. 이 프로젝트를 본인 GitHub 저장소에 업로드합니다.
-2. `src/Models.cs`의 `RemoteDbUrl` 기본값(또는 앱 내 `리스트 자동 업데이트` 탭)을 본인 저장소의 Raw URL로 변경합니다.
-   ```text
-   https://raw.githubusercontent.com/<본인ID>/<저장소명>/main/data/programs.json
-   ```
-3. GitHub 저장소의 `Actions` 탭에서 `Update Korean Security Program DB` 워크플로우를 활성화하면 매주 월요일 자동으로 최신 리스트를 점검하고 변경 시 PR을 올려줍니다.
-
----
-
-## 면책 조항
-
-- 본 도구는 공식 언인스톨러 호출을 돕는 유틸리티입니다.
-- 회사 업무용 사내 보안 솔루션(DRM, 사내 EDR 등)이 설치된 업무 PC에서는 삭제 전 체크 목록을 반드시 확인해 주세요.
+- 본 도구는 공식 언인스톨러 실행을 도와주는 유틸리티입니다.
+- 회사·기관 업무용 PC에서는 사내 DRM이나 업무 필수 클라이언트(`WebInspector` 등)가 함께 잡힐 수 있으므로 삭제 전 목록을 꼭 확인해 주세요.
